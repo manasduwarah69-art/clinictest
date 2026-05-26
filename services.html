@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services - Lakhimpur Superspeciality Dental Clinic</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i data-lucide="shield-check"></i>
+                LAKHIMPUR SUPERSPECIALITY DENTAL CLINIC
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html" class="active">Services</a></li>
+                <li><a href="reviews.html">Reviews</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="appointment.html" class="btn btn-primary">Book Now</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="container">
+            <h1>Dental Services</h1>
+            <p>Advanced treatment options for every dental need.</p>
+        </div>
+    </header>
+
+    <!-- Detailed Services Section -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="services-grid">
+                <!-- Orthodontics -->
+                <div class="service-card">
+                    <div class="service-icon"><i data-lucide="bring-to-front"></i></div>
+                    <h3>Orthodontics</h3>
+                    <p>Braces (Metal, Ceramic) and growth modification for children and adults.</p>
+                </div>
+                <!-- Clear Aligners -->
+                <div class="service-card">
+                    <div class="service-icon"><i data-lucide="sparkles"></i></div>
+                    <h3>Clear Aligners</h3>
+                    <p>Modern wireless alternative to braces for a discreet transformation.</p>
+                </div>
+                <!-- Cleft Care -->
+                <div class="service-card">
+                    <div class="service-icon"><i data-lucide="heart"></i></div>
+                    <h3>Cleft Lip/Palate</h3>
+                    <p>Specialized multidisciplinary care for dental and facial cleft conditions.</p>
+                </div>
+                <!-- RCT -->
+                <div class="service-card">
+                    <div class="service-icon"><i data-lucide="drill"></i></div>
+                    <h3>Root Canal Treatment</h3>
+                    <p>Precise and painless RCT to save damaged or decayed teeth.</p>
+                </div>
+                <!-- Implants -->
+                <div class="service-card">
+                    <div class="service-icon"><i data-lucide="anvil"></i></div>
+                    <h3>Dental Implants</h3>
+                    <p>Permanent solutions for missing teeth using high-quality implants.</p>
+                </div>
+                <!-- Pediatric Dentistry -->
+                <div class="service-card">
+                    <div class="service-icon"><i data-lucide="baby"></i></div>
+                    <h3>Pediatric Dentistry</h3>
+                    <p>Gentle and friendly dental care specifically designed for children.</p>
+                </div>
+                <!-- General Surgery -->
+                <div class="service-card">
+                    <div class="service-icon"><i data-lucide="scissors"></i></div>
+                    <h3>General Surgery</h3>
+                    <p>Extractions, wisdom teeth removal, and minor oral surgeries.</p>
+                </div>
+                <!-- Cosmetic Dentistry -->
+                <div class="service-card">
+                    <div class="service-icon"><i data-lucide="wand-2"></i></div>
+                    <h3>Cosmetic Dentistry</h3>
+                    <p>Smile makeovers, teeth whitening, and aesthetic restoration.</p>
+                </div>
+                <!-- General Regular -->
+                <div class="service-card">
+                    <div class="service-icon"><i data-lucide="stethoscope"></i></div>
+                    <h3>General Checkups</h3>
+                    <p>Regular cleanings, fillings, and preventive dental maintenance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3 style="color: white; margin-bottom: 1.5rem;">Lakhimpur Dental</h3>
+                    <p>Advanced Orthodontic & Multispeciality Dental Care.</p>
+                </div>
+                <div>
+                    <h4 style="color: white; margin-bottom: 1.5rem;">Quick Links</h4>
+                    <ul style="display: grid; gap: 0.5rem;">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="appointment.html">Book Appointment</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div style="border-top: 1px solid #333; padding-top: 2rem; text-align: center; font-size: 0.9rem;">
+                <p>&copy; 2026 Lakhimpur Superspeciality Dental Clinic. All Rights Reserved.</p>
+                <p style="margin-top: 0.5rem; color: var(--secondary);">Created & Developed by <strong>Manas
+                        Duwarah</strong></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+        const navLinks = document.querySelector('.nav-links');
+        const mobileMenuBtn = document.createElement('button');
+        mobileMenuBtn.className = 'mobile-menu-btn';
+        mobileMenuBtn.innerHTML = '<i data-lucide="menu"></i>';
+        document.querySelector('.nav-container').appendChild(mobileMenuBtn);
+        lucide.createIcons();
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navLinks.classList.contains('active') ? '<i data-lucide="x"></i>' : '<i data-lucide="menu"></i>';
+            lucide.createIcons();
+        });
+    </script>
+</body>
+
+</html>

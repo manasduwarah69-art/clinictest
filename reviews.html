@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Reviews - Lakhimpur Superspeciality Dental Clinic</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i data-lucide="shield-check"></i>
+                LAKHIMPUR SUPERSPECIALITY DENTAL CLINIC
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="reviews.html" class="active">Reviews</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="appointment.html" class="btn btn-primary">Book Now</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="container">
+            <h1>Patient Testimonials</h1>
+            <p>Read what our patients have to say about their experience with us.</p>
+        </div>
+    </header>
+
+    <!-- Reviews Section -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2>100+ Happy Smiles</h2>
+                <div class="review-stars" style="justify-content: center; font-size: 1.5rem; margin-top: 1rem;">
+                    <i data-lucide="star" fill="#f59e0b"></i>
+                    <i data-lucide="star" fill="#f59e0b"></i>
+                    <i data-lucide="star" fill="#f59e0b"></i>
+                    <i data-lucide="star" fill="#f59e0b"></i>
+                    <i data-lucide="star" fill="#f59e0b"></i>
+                </div>
+            </div>
+
+            <div class="reviews-grid" id="reviewsContainer">
+                <!-- Reviews will be populated here -->
+            </div>
+
+            <div class="text-center" style="margin-top: 4rem;">
+                <p>... and many more satisfied patients!</p>
+                <a href="appointment.html" class="btn btn-primary" style="margin-top: 2rem;">Book Your Appointment
+                    Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div style="text-align: center; font-size: 0.9rem;">
+                <p>&copy; 2026 Lakhimpur Superspeciality Dental Clinic. All Rights Reserved.</p>
+                <p style="margin-top: 0.5rem; color: var(--secondary);">Created & Developed by <strong>Manas
+                        Duwarah</strong></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        const reviews = [
+            { name: "Abhay Prasad", date: "6 months ago", text: "Great experience at Lakhimpur Superspeciality Dental clinic! The staff was friendly, the clinic was clean, and my appointment started on time. Dr. Manash jyoti borah was gentle, explained everything clearly, and made me feel at ease." },
+            { name: "Madhurya boruah MB", date: "6 months ago", text: "Best dental clinic in North Lakhimpur, Got my treatment done in a very comfortable way... Good behaviour and quality treatment at an affordable price..." },
+            { name: "Parishmita Dutta", date: "6 months ago", text: "Best Dental clinic in North Lakhimpur, Assam…I got my treatment done in a very comfortable way…thank you for such a great service" },
+            { name: "Nonimai Sangma", date: "5 months ago", text: "The experience has been really overwhelming. The doctor was very polite and had a satisfactory treatment. Highly recommended 👌👍" },
+            { name: "Nirmal Das", date: "a year ago", text: "Thank you so much Dr Manash Jyoti Borah, for giving me healthy smile at every stage of my life🙏🙏. You have no idea how great you make me feel. You are a wonderful Doctor who truly cares..." },
+            { name: "Sam Ahmed", date: "a year ago", text: "Dentist who cares about your oral health and your bright smile are available here. Here the dentists are well experienced and the stuffs are well mannered. They will always make you their first priority. PS: your teeth is in the safest hands." },
+            { name: "Hrishikesh Nath", date: "a year ago", text: "Very good well equipped clinic. Best Dental clinics in Lakhimpur. Dr Sweety is a skilled and generous doctor. I am very much satisfied with her treatment." },
+            { name: "Kaiesha Kamrul", date: "6 months ago", text: "One of the best experience with dentist in the town! Highly recommended" },
+            { name: "Debashruti Nath", date: "a year ago", text: "Exceptional experience at Lakhimpur Multispeciality dental clinic. From the behavior to the quality of treatment, everything was top notch." },
+            { name: "Kum", date: "a year ago", text: "Highly satisfied with their treatment. Well behaved with very good responses. Best dental clinic in North Lakhimpur." },
+            { name: "UD", date: "2 years ago", text: "Dr Manash is very thorough with explaining the procedures before carrying out any treatment. He is very efficient and the clinic is well equipped." },
+            { name: "Akash Bauri", date: "a year ago", text: "A great place for treatment of your dental problems. Very good facilities are available. Many years Experienced dentist. Highly recommended" },
+            { name: "ABHIJEET BURAGOHAIN", date: "a year ago", text: "Best dental clinic in North Lakhimpur, Got my treatment done in a very comfortable way... Good behaviour and quality treatment at an affordable price..." },
+            { name: "Abhilash Sahu", date: "2 years ago", text: "One of the best dental clinic at north lakhimpur. Services provided are Very professional and very cost effective too." },
+            { name: "Navjeet Dhillon", date: "3 years ago", text: "I would highly recommend this clinic for any dental procedure. The dentist is very cooperative. Overall experience was excellent." },
+            { name: "Nirupoma Dutta", date: "a year ago", text: "Had a good experience with Dr Manash, Best dental clinic in North lakhimpur!!" },
+            { name: "Manoj BORuahh", date: "a year ago", text: "Very professional and skilled, top to bottom. Dr. Manash Jyoti Borah is so thorough and informative. Highly recommended for a hassle free experience.👍👍" },
+            { name: "JyotiPrasad Baruah", date: "a year ago", text: "Excellent Dental Clinic. Especially doctors behavior, treatment and other activities. You people can visit 🌸🌸" },
+            { name: "Chinmoyee Saikia", date: "a year ago", text: "Had a very good experience...best clinic with best staff. Very much satisfied with the treatment." },
+            { name: "SAGAR TIMUNG", date: "a year ago", text: "Nice experience visiting the clinic, Serving well with varieties of dental treatments..." },
+            { name: "Aishwarya senthil", date: "3 years ago", text: "I had really good treatment by Dr.Manash. My teeth is nicely aligned, am really satisfied with the treatment." },
+            { name: "Puspa Chutia", date: "2 years ago", text: "Best Dental clinic in North Lakhimpur. Patient must visit once" },
+            { name: "Tridip Kalita", date: "a year ago", text: "Well equipped, well behaved and hygienic dental clinic in North lakhimpur" },
+            { name: "Dibraprava Dutta", date: "a year ago", text: "Nice service, best dental clinic in lakhimpur" },
+            { name: "Nirmali", date: "a year ago", text: "Highly recommended dental clinic for dental treatment in North lakhimpur!" },
+            { name: "Happy Boruah", date: "a year ago", text: "Best dental clinic in lakhimpur..please visit" },
+            { name: "Krishnamoni gogoi", date: "5 months ago", text: "All Good👍" },
+            { name: "Sandip Dutta", date: "a year ago", text: "Best Dentist in North Lakhimpur, Good Behavior with Every one.." },
+            { name: "Biju Debbarma", date: "3 years ago", text: "Very friendly and professional Dental Care. Best service. Highly recommend!!" },
+            { name: "Amarjyoti Kalita", date: "6 months ago", text: "Well behaved and very good response....." },
+            { name: "Pya Laish", date: "3 years ago", text: "Highly recommended dental clinic if u r searching for a gud orthodontist" },
+            { name: "Dr. Sourav Agarwal", date: "3 years ago", text: "Perfect place for the best dental solution with experienced doctor." },
+            { name: "hemanta borah", date: "a year ago", text: "One of the best dental clinic at North Lakhimpur." },
+            { name: "Partha pratim Boruah", date: "2 years ago", text: "Satisfied with treatment... Best Dentist in North Lakhimpur..." },
+            { name: "Dr NABIL HUMAYOON S", date: "3 years ago", text: "Excellent dental care facility available with expert Professional👨⚕️ 👍🏻" },
+            { name: "Karishma Bhumij", date: "2 years ago", text: "Good experience... Qualified doctor...must visit for dental solutions..." },
+            { name: "Girish Boruah", date: "a year ago", text: "Well equipped, good behaviour and hygienic!! Overall good experience!" },
+            { name: "Franco Daring", date: "3 years ago", text: "Best In class I did rct treatment 1 months ago my pain disappear after the treatment ❤️❤️❤️❤️" },
+            { name: "Boliya 07", date: "2 years ago", text: "Best Dental services in North Lakhimpur..." },
+            { name: "Biren Dutta", date: "2 years ago", text: "Best Dental Doctor in North Lakhimpur..." },
+            { name: "Anita Topno", date: "a year ago", text: "Highly recommended for good dental treatments👍👍" },
+            { name: "Sumit Koner", date: "2 years ago", text: "Best Dental care in North Lakhimpur" },
+            { name: "Kasturi Borpatra gohain", date: "2 months ago", text: "Best treatment👍👍👍👍" },
+            { name: "SULTAN MAHMUD", date: "a year ago", text: "A1 Service By the clinic. Very professional and competent doctor." },
+            { name: "Pahi Borah", date: "2 years ago", text: "Best Dentist in North Lakhimpur...Fully Satisfied..." },
+            { name: "Goutom Boruah", date: "2 months ago", text: "Vary Good👍" },
+            { name: "Nilutpal Borah", date: "2 years ago", text: "Best Orthodontist, Dentist in North Lakhimpur..." },
+            { name: "Bikul Konwar", date: "2 years ago", text: "Best Dental clinic in North Lakhimpur" },
+            { name: "Najir ali", date: "2 years ago", text: "Best Dental Doctor in North Lakhimpur" },
+            { name: "Jiten Jiten munda", date: "2 years ago", text: "Best Dental care in North Lakhimpur.." },
+            { name: "Dr.Anisur Rahman", date: "a year ago", text: "Visit for comprehensive dental care" },
+            { name: "Hiramoni Doley", date: "2 years ago", text: "Must visit the clinic...very good doctor" },
+            { name: "Pompy Pokhrel", date: "a year ago", text: "Happy with my experience. Good service" },
+            { name: "Sasanka sekhar Haloi", date: "6 months ago", text: "Good experience 👍🏽👍🏽" },
+            { name: "Mamoni Saikia", date: "6 months ago", text: "best dentist 👍" },
+            { name: "Bandana das", date: "a year ago", text: "Best dentist in North Lakhimpur" },
+            { name: "lazy panda", date: "2 years ago", text: "Very good treatment...must visit treatment..." },
+            { name: "Raju ff", date: "2 years ago", text: "Top Dentist in North Lakhimpur..." },
+            { name: "Rinaborah 22", date: "2 years ago", text: "Best Dental Clinic in North Lakhimpur..." },
+            { name: "Robikul Islam", date: "2 years ago", text: "Best Dental Doctor in North Lakhimpur..." },
+            { name: "Tapan", date: "a year ago", text: "Awesome services with best facilities..." },
+            { name: "Shyamal Borah", date: "2 years ago", text: "Nice experience with good humour and behavior ❣️....." },
+            { name: "BHASKAR HAZARIKA", date: "2 years ago", text: "Highly satisfied with Dental solutions" },
+            { name: "Pratyash Buragohain", date: "6 months ago", text: "Good doctor" },
+            { name: "Rajibul Islam", date: "2 years ago", text: "Best Dental Care in North Lakhimpur..." },
+            { name: "Ashish Starboy", date: "6 months ago", text: "Excellent!👍" },
+            { name: "Nurul Amin", date: "2 years ago", text: "Excellent Dental service" },
+            { name: "Asmina Khatun", date: "a year ago", text: "Best dentist in North Lakhimpur" },
+            { name: "Tapan Boruah", date: "2 years ago", text: "Best Dental Clinic in North Lakhimpur" },
+            { name: "Madhurjya Hazarika", date: "2 years ago", text: "Highly satisfied with Sir.." },
+            { name: "Asamed Ali", date: "2 years ago", text: "Best Dentist in the town" },
+            { name: "Junali Saikia", date: "2 years ago", text: "Best Dental clinic in North Lakhimpur" },
+            { name: "Babu Bonia", date: "3 years ago", text: "Nice very Good" },
+            { name: "Adi Barman", date: "3 years ago", text: "Good" },
+            { name: "Dr. Pranjal Borah", date: "a year ago", text: "Great experience" },
+            { name: "Tapon Boruah", date: "a year ago", text: "Better experience" },
+            { name: "Khallen Nido", date: "2 years ago", text: "Best Orthodontist, Dentist in North Lakhimpur" },
+            { name: "Ajahar Hussain", date: "2 years ago", text: "Best Dentist in North Lakhimpur" },
+            { name: "Adip Saikia", date: "2 years ago", text: "Very good service" },
+            { name: "Upasana Konwar Gogoi", date: "a year ago", text: "Very good 👍" },
+            { name: "Utpal Hazarika", date: "a year ago", text: "Best Dental Clinic in North Lakhimpur." },
+            { name: "Navajit Sarmah", date: "2 years ago", text: "Best Dentist in North Lakhimpur..." },
+            { name: "hemanta das", date: "2 years ago", text: "Best Dentist in North Lakhimpur" },
+            { name: "Suman Dutta", date: "2 years ago", text: "Best Dentist in North Lakhimpur" },
+            { name: "Durga Dihingia", date: "2 years ago", text: "Best Dentist in North Lakhimpur" },
+            { name: "Liton Das", date: "2 years ago", text: "Best Dentist in North Lakhimpur" },
+            { name: "Srimanta das", date: "2 years ago", text: "best clinic of north lakhimpur" }
+        ];
+
+        const container = document.getElementById('reviewsContainer');
+
+        reviews.forEach(review => {
+            const initial = review.name.charAt(0).toUpperCase();
+            const card = document.createElement('div');
+            card.className = 'review-card';
+            card.innerHTML = `
+                <div class="review-header">
+                    <div class="avatar-circle">${initial}</div>
+                    <div class="review-meta">
+                        <h4>${review.name}</h4>
+                        <span>${review.date}</span>
+                    </div>
+                </div>
+                <div class="review-stars">
+                    <i data-lucide="star" fill="#f59e0b" size="16"></i>
+                    <i data-lucide="star" fill="#f59e0b" size="16"></i>
+                    <i data-lucide="star" fill="#f59e0b" size="16"></i>
+                    <i data-lucide="star" fill="#f59e0b" size="16"></i>
+                    <i data-lucide="star" fill="#f59e0b" size="16"></i>
+                </div>
+                <p class="review-text">"${review.text}"</p>
+            `;
+            container.appendChild(card);
+        });
+
+        lucide.createIcons();
+
+        // Simple Mobile Menu Toggle
+        const navLinks = document.querySelector('.nav-links');
+        const mobileMenuBtn = document.createElement('button');
+        mobileMenuBtn.className = 'mobile-menu-btn';
+        mobileMenuBtn.innerHTML = '<i data-lucide="menu"></i>';
+        document.querySelector('.nav-container').appendChild(mobileMenuBtn);
+        lucide.createIcons();
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navLinks.classList.contains('active') ? '<i data-lucide="x"></i>' : '<i data-lucide="menu"></i>';
+            lucide.createIcons();
+        });
+    </script>
+</body>
+
+</html>

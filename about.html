@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Lakhimpur Superspeciality Dental Clinic</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i data-lucide="shield-check"></i>
+                LAKHIMPUR SUPERSPECIALITY DENTAL CLINIC
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="reviews.html">Reviews</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="appointment.html" class="btn btn-primary">Book Now</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="container">
+            <h1>About Our Clinic</h1>
+            <p>Dedicated to excellence in dental health and facial aesthetics.</p>
+        </div>
+    </header>
+
+    <!-- Specialists Section -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2>Meet Our Specialists</h2>
+                <p>Managed by highly qualified MDS professionals with a focus on hygiene, professionalism, and patient
+                    comfort.</p>
+            </div>
+
+            <div class="doctor-card">
+                <img src="dr_manash.jpg" alt="Dr. Manash Jyoti Borah" class="doctor-img">
+                <div class="doctor-info">
+                    <h3>Dr. Manash Jyoti Borah</h3>
+                    <p><strong>MDS (Orthodontics)</strong></p>
+                    <p>Dr. Manash is the lead specialist at our clinic, specializing in orthodontic treatments,
+                        including metal and ceramic braces, clear aligners, and complex orthodontic cases. With an MDS
+                        in Orthodontics, he brings technical precision and an eye for facial aesthetics to every
+                        patient.</p>
+                    <p style="margin-top: 1rem;"><strong>Expertise:</strong> Braces, Clear Aligners, Cleft Lip & Palate
+                        Care, Facial Growth Modification.</p>
+                </div>
+            </div>
+
+            <div class="doctor-card">
+                <img src="dr_sweety.jpg" alt="Dr. Sweety Boruah" class="doctor-img">
+                <div class="doctor-info">
+                    <h3>Dr. Sweety Boruah</h3>
+                    <p><strong>Dental Surgeon</strong></p>
+                    <p>Dr. Sweety is a dedicated dental surgeon specializing in general dentistry and surgical
+                        procedures. She ensures that every patient receives comprehensive care, from routine check-ups
+                        to advanced surgical interventions, all while maintaining the highest standards of hygiene.</p>
+                    <p style="margin-top: 1rem;"><strong>Expertise:</strong> Dental Surgery, Extractions, Root Canal
+                        Treatments, Cosmetic Fillings.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shared Why Choose Us -->
+    <section class="section-padding" style="background: var(--bg-light);">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Choose Our Clinic?</h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i data-lucide="shield-check"></i></div>
+                    <h3>Hygiene First</h3>
+                    <p>We maintain strict sterilization protocols for your safety and health.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i data-lucide="users"></i></div>
+                    <h3>Expert Care</h3>
+                    <p>Professional treatment by qualified MDS doctors.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i data-lucide="heart-pulse"></i></div>
+                    <h3>Modern Tech</h3>
+                    <p>Advanced dental equipment for pain-free and precise treatments.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3 style="color: white; margin-bottom: 1.5rem;">Lakhimpur Dental</h3>
+                    <p>Advanced Orthodontic & Multispeciality Dental Care.</p>
+                </div>
+                <div>
+                    <h4 style="color: white; margin-bottom: 1.5rem;">Quick Links</h4>
+                    <ul style="display: grid; gap: 0.5rem;">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="appointment.html">Book Appointment</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div style="border-top: 1px solid #333; padding-top: 2rem; text-align: center; font-size: 0.9rem;">
+                <p>&copy; 2026 Lakhimpur Superspeciality Dental Clinic. All Rights Reserved.</p>
+                <p style="margin-top: 0.5rem; color: var(--secondary);">Created & Developed by <strong>Manas
+                        Duwarah</strong></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+        // Simple Mobile Menu Toggle
+        const navLinks = document.querySelector('.nav-links');
+        const mobileMenuBtn = document.createElement('button');
+        mobileMenuBtn.className = 'mobile-menu-btn';
+        mobileMenuBtn.innerHTML = '<i data-lucide="menu"></i>';
+        document.querySelector('.nav-container').appendChild(mobileMenuBtn);
+        lucide.createIcons();
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navLinks.classList.contains('active') ? '<i data-lucide="x"></i>' : '<i data-lucide="menu"></i>';
+            lucide.createIcons();
+        });
+    </script>
+</body>
+
+</html>

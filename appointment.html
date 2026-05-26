@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment - Lakhimpur Superspeciality Dental Clinic</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i data-lucide="shield-check"></i>
+                LAKHIMPUR SUPERSPECIALITY DENTAL CLINIC
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="reviews.html">Reviews</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="appointment.html" class="btn btn-primary">Book Now</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="container">
+            <h1>Book Your Visit</h1>
+            <p>Schedule a consultation with our experienced specialists today.</p>
+        </div>
+    </header>
+
+    <!-- Booking Section -->
+    <section class="section-padding">
+        <div class="container">
+            <div id="form-container">
+                <form class="booking-form" id="appointmentForm">
+                    <input type="hidden" name="access_key" value="a746f359-f4a4-4027-a3d1-5f26f8a09bda">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" name="name" placeholder="Hitesh Das" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" name="phone" placeholder="070020 49483" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Preferred Date</label>
+                            <input type="date" name="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Consultation Type</label>
+                            <select name="service" required>
+                                <option value="">Select Service</option>
+                                <option value="orthodontics">Orthodontics (Braces)</option>
+                                <option value="aligners">Clear Aligners</option>
+                                <option value="rct">Root Canal (RCT)</option>
+                                <option value="implants">Dental Implants</option>
+                                <option value="pediatric">Pediatric Care</option>
+                                <option value="surgery">General Surgery</option>
+                                <option value="general">Consultation</option>
+                            </select>
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Your Message (Optional)</label>
+                            <textarea name="message" rows="4"
+                                placeholder="Briefly describe your dental concern..."></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="submitBtn"
+                        style="width: 100%; font-size: 1.1rem; padding: 1rem;">
+                        Confirm Appointment Booking <i data-lucide="chevron-right"></i>
+                    </button>
+                </form>
+            </div>
+            <div id="success-msg" style="display: none;" class="text-center">
+                <div class="service-icon" style="background: #dcfce7; color: var(--accent); width: 80px; height: 80px;">
+                    <i data-lucide="check-circle" size="48"></i>
+                </div>
+                <h2 style="color: var(--accent); margin-bottom: 1rem;">Booking Successful!</h2>
+                <p>Thank you for choosing us. Our team will call you shortly to confirm your slot.</p>
+                <div style="margin-top: 2rem;">
+                    <a href="index.html" class="btn btn-outline">Back to Home</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div style="text-align: center; font-size: 0.9rem;">
+                <p>&copy; 2026 Lakhimpur Superspeciality Dental Clinic. All Rights Reserved.</p>
+                <p style="margin-top: 0.5rem; color: var(--primary);">Created & Developed by <strong>Manas
+                        Duwarah</strong></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+        const navLinks = document.querySelector('.nav-links');
+        const mobileMenuBtn = document.createElement('button');
+        mobileMenuBtn.className = 'mobile-menu-btn';
+        mobileMenuBtn.innerHTML = '<i data-lucide="menu"></i>';
+        document.querySelector('.nav-container').appendChild(mobileMenuBtn);
+        lucide.createIcons();
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navLinks.classList.contains('active') ? '<i data-lucide="x"></i>' : '<i data-lucide="menu"></i>';
+            lucide.createIcons();
+        });
+
+        const form = document.getElementById('appointmentForm');
+        const successMsg = document.getElementById('success-msg');
+        const formContainer = document.getElementById('form-container');
+        const submitBtn = document.getElementById('submitBtn');
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = 'Sending... <i data-lucide="loader"></i>';
+            lucide.createIcons();
+
+            const formData = new FormData(form);
+            const object = Object.fromEntries(formData);
+            const json = JSON.stringify(object);
+
+            fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: json
+            })
+                .then(async (response) => {
+                    let json = await response.json();
+                    if (response.status == 200) {
+                        formContainer.style.display = 'none';
+                        successMsg.style.display = 'block';
+                        window.scrollTo({ top: 300, behavior: 'smooth' });
+                    } else {
+                        console.log(response);
+                        alert(json.message);
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = 'Confirm Appointment Booking <i data-lucide="chevron-right"></i>';
+                        lucide.createIcons();
+                    }
+                })
+                .catch(error => {
+                    console.log(error);
+                    alert("Something went wrong!");
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = 'Confirm Appointment Booking <i data-lucide="chevron-right"></i>';
+                    lucide.createIcons();
+                });
+        });
+    </script>
+</body>
+
+</html>
